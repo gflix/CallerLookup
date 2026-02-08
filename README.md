@@ -40,16 +40,23 @@ sudo cp contrib/callerlookup.conf.sample /etc/yate/callerlookup.conf
 
 ## Configuration
 
-Edit `/etc/yate/callerlookup.conf`:
+Edit `/etc/yate/callerlookup.conf` (or `${CMAKE_INSTALL_PREFIX}/etc/yate/callerlookup.conf`):
 
 ```ini
 [general]
-api_url=http://your-host:port/api
+; REST API endpoint URL (without trailing slash)
+; The caller number will be appended: http://host:port/api/{caller}/
+api_url=http://localhost:8080/api
+
+; Request timeout in milliseconds
 timeout=3000
+
+; Handler priority (lower = earlier, default 90)
+priority=90
 ```
 
 The module will append the caller number and trailing slash to the URL:
-`http://your-host:port/api/1234567890/`
+`http://localhost:8080/api/1234567890/`
 
 ## Testing
 
@@ -91,3 +98,11 @@ Any other status code or connection error will be logged and the callername will
 sudo rm /usr/lib/yate/callerlookup.yate
 sudo rm /etc/yate/callerlookup.conf
 ```
+
+## Credits
+
+This project was set up with the help of [Amazon Q Developer](https://aws.amazon.com/q/developer/).
+
+## License
+
+MIT License - see [LICENSE](LICENSE) file for details.
