@@ -1,0 +1,10 @@
+[general]
+; REST API endpoint URL (without trailing slash)
+; The caller number will be appended: http://host:port/api/{caller}/
+api_url=http://localhost:8080/api
+
+; Request timeout in milliseconds
+timeout=3000
+
+; Handler priority (lower = earlier, default 90)
+priority=90
