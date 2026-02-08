@@ -108,8 +108,6 @@ CallerLookupModule::~CallerLookupModule()
 void CallerLookupModule::initialize()
 {
     Output("Initializing module CallerLookup");
-    if (m_init)
-        return;
 
     Configuration cfg(Engine::configFile("callerlookup"));
     m_apiUrl = cfg.getValue("general", "api_url");
@@ -121,9 +119,11 @@ void CallerLookupModule::initialize()
         return;
     }
 
-    setup();
-    m_init = true;
-    Engine::install(new CallerLookupHandler(priority));
+    if (!m_init) {
+        setup();
+        Engine::install(new CallerLookupHandler(priority));
+        m_init = true;
+    }
 }
 
 }; // anonymous namespace
