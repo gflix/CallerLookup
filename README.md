@@ -35,7 +35,7 @@ sudo make install
 Or manually:
 ```bash
 sudo cp callerlookup.yate /usr/lib/yate/
-sudo cp callerlookup.conf.sample /etc/yate/callerlookup.conf
+sudo cp contrib/callerlookup.conf.sample /etc/yate/callerlookup.conf
 ```
 
 ## Configuration

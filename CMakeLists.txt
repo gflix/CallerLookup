@@ -12,11 +12,12 @@ pkg_check_modules(YATE REQUIRED IMPORTED_TARGET yate)
 find_package(CURL REQUIRED)
 
 # Build the module
-add_library(callerlookup MODULE callerlookup.cpp)
+add_library(callerlookup MODULE src/callerlookup.cpp)
 target_link_libraries(callerlookup PkgConfig::YATE CURL::libcurl)
 set_target_properties(callerlookup PROPERTIES PREFIX "" SUFFIX ".yate")
 
 # Installation
 install(TARGETS callerlookup DESTINATION ${YATE_LIBDIR}/yate)
+install(FILES contrib/callerlookup.conf.sample DESTINATION /etc/yate)
 
 message(STATUS "Yate module directory: ${YATE_LIBDIR}/yate")
