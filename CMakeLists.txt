@@ -18,6 +18,7 @@ set_target_properties(callerlookup PROPERTIES PREFIX "" SUFFIX ".yate")
 
 # Installation
 install(TARGETS callerlookup DESTINATION ${YATE_LIBDIR}/yate)
-install(FILES contrib/callerlookup.conf.sample DESTINATION /etc/yate)
+install(FILES contrib/callerlookup.conf.sample DESTINATION ${CMAKE_INSTALL_PREFIX}/etc/yate)
 
 message(STATUS "Yate module directory: ${YATE_LIBDIR}/yate")
+message(STATUS "Config directory: ${CMAKE_INSTALL_PREFIX}/etc/yate")
